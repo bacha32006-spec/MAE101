@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Đề Thi AI và Ma Trận Nghịch Đảo</title>
+
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async
+src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f5f7fb;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:#0a4c8b;
+}
+
+.question{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.question h3{
+    color:#0a4c8b;
+}
+
+.option{
+    padding:12px;
+    margin:10px 0;
+    border-radius:8px;
+    border:2px solid #ddd;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.option:hover{
+    background:#eef5ff;
+}
+
+.correct{
+    background:#c8ffd2;
+    border-color:green;
+}
+
+.wrong{
+    background:#ffd2d2;
+    border-color:red;
+}
+
+.disabled{
+    pointer-events:none;
+}
+
+.explanation{
+    margin-top:15px;
+    background:#f3f8ff;
+    padding:15px;
+    border-left:5px solid #0a4c8b;
+    border-radius:8px;
+    display:none;
+}
+
+.score{
+    position:sticky;
+    top:10px;
+    background:#0a4c8b;
+    color:white;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:20px;
+    font-size:20px;
+    text-align:center;
+}
+
+.tip{
+    margin-top:10px;
+    color:#cc5500;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>ĐỀ THI TƯƠNG TÁC<br>AI VÀ MA TRẬN NGHỊCH ĐẢO</h1>
+
+<div class="score">
+Điểm hiện tại: <span id="score">0</span>/20
+</div>
+
+<div id="quiz"></div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+q:"Theo bài giảng, ba trụ cột của AI là gì?",
+options:[
+"Machine Learning - Deep Learning - AI",
+"Prompt - Context - Harnessing",
+"Claude - Grok - ChatGPT",
+"Toán - Lý - Hóa"
+],
+answer:1,
+explanation:"Ba trụ cột gồm Prompt, Context và Harnessing.",
+tip:"Nhớ công thức PCC: Prompt - Context - Control(Harnessing)."
+},
+
+{
+q:"Harnessing có nghĩa là gì?",
+options:[
+"Tắt AI",
+"Cho AI tự chạy",
+"Ghì cương và điều khiển AI",
+"Cài đặt AI"
+],
+answer:2,
+explanation:"Harnessing nghĩa là ghì cương AI để điều khiển đúng hướng.",
+tip:"Liên tưởng AI như con ngựa cần dây cương."
+},
+
+{
+q:"Vai trò mới của người thầy là gì?",
+options:[
+"Giảng bài toàn bộ",
+"Soạn PowerPoint",
+"Chỉ cách học và định hướng AI",
+"Chấm điểm"
+],
+answer:2,
+explanation:"Theo bài giảng: 'Thầy không dạy, thầy chỉ cách'.",
+tip:"AI làm phần truyền đạt, thầy làm phần định hướng."
+},
+
+{
+q:"AI có thể clone điều gì của giáo viên?",
+options:[
+"Máy tính",
+"Phong cách giảng dạy",
+"Phòng học",
+"Bảng đen"
+],
+answer:1,
+explanation:"AI có thể clone phong cách và tư duy giảng dạy.",
+tip:"Từ khóa: clone giáo viên."
+},
+
+{
+q:"Theo bài giảng, AI giống như gì?",
+options:[
+"Robot hút bụi",
+"Con ngựa cần ghì cương",
+"Điện thoại",
+"Máy in"
+],
+answer:1,
+explanation:"AI được ví như con ngựa cần người điều khiển.",
+tip:"Harnessing = dây cương."
+},
+
+{
+q:"Tính \\(\\det(A)\\) với \\(A=\\begin{pmatrix}2&1\\\\1&3\\end{pmatrix}\\)",
+options:["4","5","6","7"],
+answer:1,
+explanation:"\\(2\\times3-1\\times1=5\\)",
+tip:"Ma trận 2x2: ad-bc."
+},
+
+{
+q:"Công thức ma trận nghịch đảo là:",
+options:[
+"\\(A^{-1}=A\\)",
+"\\(A^{-1}=\\det(A)\\)",
+"\\(A^{-1}=\\frac{1}{\\det(A)}adj(A)\\)",
+"\\(A^{-1}=A^T\\)"
+],
+answer:2,
+explanation:"Đây là công thức chuẩn của ma trận nghịch đảo.",
+tip:"Inverse luôn đi cùng determinant."
+},
+
+{
+q:"Nếu \\(\\det(A)=0\\) thì:",
+options:[
+"A khả nghịch",
+"A không khả nghịch",
+"A là ma trận đơn vị",
+"A đối xứng"
+],
+answer:1,
+explanation:"Định thức bằng 0 thì không tồn tại nghịch đảo.",
+tip:"Không chia được cho 0."
+},
+
+{
+q:"Minor là gì?",
+options:[
+"Định thức ma trận con",
+"Ma trận chuyển vị",
+"Định thức chính",
+"Ma trận nghịch đảo"
+],
+answer:0,
+explanation:"Minor là định thức của ma trận con.",
+tip:"Minor = matrix nhỏ hơn."
+},
+
+{
+q:"Cofactor được tính bằng:",
+options:[
+"\\(M_{ij}\\)",
+"\\((-1)^{i+j}M_{ij}\\)",
+"\\(A^T\\)",
+"\\(det(A)\\)"
+],
+answer:1,
+explanation:"Cofactor có thêm dấu \\((-1)^{i+j}\\).",
+tip:"Nhớ bàn cờ dấu cộng trừ."
+},
+
+{
+q:"\\(A^{-1}\\) của ma trận 2x2 là:",
+options:[
+"\\(\\frac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}\\)",
+"\\(\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\)",
+"\\(A^T\\)",
+"\\(adj(A)\\)"
+],
+answer:0,
+explanation:"Đây là công thức nghịch đảo chuẩn.",
+tip:"Đổi chéo a,d và đổi dấu b,c."
+},
+
+{
+q:"Adjugate là:",
+options:[
+"Ma trận cofactor chuyển vị",
+"Ma trận đơn vị",
+"Định thức",
+"Ma trận gốc"
+],
+answer:0,
+explanation:"Adj(A)=C^T.",
+tip:"Adj = transpose cofactor."
+},
+
+{
+q:"Tính \\(\\det\\begin{pmatrix}4&2\\\\1&5\\end{pmatrix}\\)",
+options:["18","20","16","10"],
+answer:0,
+explanation:"\\(4\\times5-2\\times1=18\\)",
+tip:"ad-bc cực nhanh."
+},
+
+{
+q:"Tính \\(\\det\\begin{pmatrix}3&1\\\\2&4\\end{pmatrix}\\)",
+options:["8","10","12","14"],
+answer:1,
+explanation:"\\(3\\times4-1\\times2=10\\)",
+tip:"Nhân đường chéo chính trừ chéo phụ."
+},
+
+{
+q:"Nếu \\(A.A^{-1}=I\\) thì I là gì?",
+options:[
+"Ma trận nghịch đảo",
+"Ma trận không",
+"Ma trận đơn vị",
+"Ma trận chuyển vị"
+],
+answer:2,
+explanation:"I là ma trận đơn vị.",
+tip:"Identity matrix."
+},
+
+{
+q:"Tính nhanh \\(\\det\\begin{pmatrix}7&3\\\\2&1\\end{pmatrix}\\)",
+options:["1","2","3","4"],
+answer:0,
+explanation:"\\(7\\times1-3\\times2=1\\)",
+tip:"Cẩn thận dấu trừ."
+},
+
+{
+q:"Theo bài giảng, AI giúp giáo dục quay về điều gì?",
+options:[
+"Học thuộc",
+"PowerPoint",
+"Bản chất tư duy",
+"Thi cử"
+],
+answer:2,
+explanation:"AI giúp quay về bản chất tư duy.",
+tip:"Từ khóa: tư duy."
+},
+
+{
+q:"Prompt nghĩa là:",
+options:[
+"Ngữ cảnh",
+"Câu lệnh",
+"Điều khiển",
+"Kiểm tra"
+],
+answer:1,
+explanation:"Prompt là câu lệnh cho AI.",
+tip:"Prompt = hỏi AI."
+},
+
+{
+q:"Context nghĩa là:",
+options:[
+"Câu lệnh",
+"Ngữ cảnh",
+"Đáp án",
+"Điểm số"
+],
+answer:1,
+explanation:"Context là bối cảnh.",
+tip:"Context = background."
+},
+
+{
+q:"Theo bài giảng, điều gì quan trọng hơn học thuộc?",
+options:[
+"Ghi chép",
+"Tư duy",
+"PowerPoint",
+"Học vẹt"
+],
+answer:1,
+explanation:"Học tư duy quan trọng hơn học thuộc.",
+tip:"AI thời đại mới ưu tiên tư duy."
+}
+
+];
+
+const quiz=document.getElementById("quiz");
+
+let score=0;
+
+questions.forEach((q,index)=>{
+
+const div=document.createElement("div");
+div.className="question";
+
+let html=`<h3>Câu ${index+1}: ${q.q}</h3>`;
+
+q.options.forEach((op,i)=>{
+html+=`
+<div class="option" onclick="checkAnswer(this,${i},${q.answer},${index})">
+${String.fromCharCode(65+i)}. ${op}
+</div>
+`;
+});
+
+html+=`
+<div class="explanation" id="exp-${index}">
+<b>Đáp án đúng:</b> ${String.fromCharCode(65+q.answer)}<br><br>
+<b>Giải thích:</b> ${q.explanation}
+<div class="tip">💡 Mẹo nhanh: ${q.tip}</div>
+</div>
+`;
+
+div.innerHTML=html;
+quiz.appendChild(div);
+
+});
+
+function checkAnswer(element,selected,correct,index){
+
+const parent=element.parentElement;
+const options=parent.querySelectorAll(".option");
+
+options.forEach(op=>op.classList.add("disabled"));
+
+if(selected===correct){
+element.classList.add("correct");
+score++;
+document.getElementById("score").innerText=score;
+}else{
+element.classList.add("wrong");
+options[correct].classList.add("correct");
+}
+
+document.getElementById(`exp-${index}`).style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
